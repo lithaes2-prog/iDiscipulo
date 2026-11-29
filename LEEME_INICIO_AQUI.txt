@@ -1,0 +1,31 @@
+iDISCÍPULO - PAQUETE COMPLETO DE CÓDIGO (VERSIÓN CONSOLIDADA)
+
+ESTA ENTREGA tiene las páginas y rutas del último módulo de grupos/maestros/estudiantes.
+Incluye la corrección de server.js para leer DB_PASSWORD o DB_PASS desde .env.
+La migración MIGRACION_USUARIOS.sql fue adaptada para comprobar si existen las columnas
+antes de agregarlas; así evita el error 1060 Duplicate column name estado.
+
+INSTRUCCIONES:
+1. Respaldar toda la carpeta filesidiscipulo y exportar la base de datos desde MySQL Workbench.
+2. No ejecutar database.sql en una base de datos que ya tiene información.
+3. Extraer el ZIP y copiar sus archivos al directorio filesidiscipulo; no borrar la carpeta .env propia.
+4. Verificar que .env exista en la misma carpeta que server.js, por ejemplo:
+   DB_HOST=localhost
+   DB_USER=root
+   DB_PASSWORD=TU_CLAVE_REAL
+   DB_NAME=idiscipulo_db
+   SESSION_SECRET=UN_SECRETO_PRIVADO_LARGO
+   PORT=3000
+   NO comparta este archivo ni suba claves a GitHub.
+5. En terminal de VS Code: npm install
+6. Si el servidor anterior está abierto, detener con Ctrl+C antes de lanzar npm start.
+7. Ejecutar npm start y abrir http://localhost:3000/index.html
+8. Solo si faltan las columnas estado/fecha_creacion, ejecutar MIGRACION_USUARIOS.sql;
+   el script consolidado es idempotente; aun así respalde antes la base de datos.
+9. Revisar SHOW COLUMNS FROM usuarios; y SHOW INDEX FROM usuarios; en Workbench.
+
+NOTAS:
+- No contiene credenciales reales ni archivos node_modules.
+- Preserva la estructura de iDiscípulo y las pantallas administrativas disponibles.
+- El ZIP NO modifica por sí solo la base MySQL; conexión y funcionamiento real deben probarse localmente.
+- Si la cuenta Administrador no entra, revisar error en terminal y la variable DB_PASSWORD.

@@ -1,0 +1,13 @@
+MÓDULO DE GESTIÓN DE USUARIOS - iDISCÍPULO
+
+1. Haz una copia de seguridad de tu carpeta actual.
+2. Copia los archivos de esta actualización sobre tu proyecto, conservando node_modules.
+3. En MySQL Workbench abre y ejecuta MIGRACION_USUARIOS.sql una sola vez sobre idiscipulo_db.
+4. Reinicia el servidor con npm start.
+5. Ingresa como Administrador y abre http://localhost:3000/admin_usuarios.html o usa el acceso rápido del panel.
+
+FUNCIONES: listar, buscar, filtrar por rol/estado, crear, editar y activar/desactivar maestros, maestras, estudiantes y padres.
+
+SEGURIDAD: todas las rutas API exigen sesión y rol Administrador. No se permite administrar cuentas Administrador desde esta pantalla. Las contraseñas se guardan con bcrypt. Desactivar es una baja lógica; no elimina historiales ni relaciones. Los usuarios inactivos no pueden iniciar sesión.
+
+IMPORTANTE: ejecutar MIGRACION_USUARIOS.sql antes de probar. El script añade estado y fecha_creacion. No vuelvas a ejecutarlo después de aplicado, porque ADD COLUMN generará error si las columnas ya existen.

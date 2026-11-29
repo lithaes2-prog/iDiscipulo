@@ -1,0 +1,34 @@
+iDISCÍPULO - ASIGNACIÓN DE ESTUDIANTES, MAESTROS Y CLASES
+
+REQUISITOS
+- Node.js, npm y servidor MySQL local.
+- Base de datos idiscipulo_db con tablas usuarios, grupos, estudiante_grupo, clases y asistencias.
+- Haber aplicado MIGRACION_USUARIOS.sql UNA SOLA VEZ. Si ya tiene la columna usuarios.estado, NO repetir la migración.
+- Usuario Administrador existente e inicio de sesión activo.
+
+INSTALACIÓN EN WINDOWS
+1. Guarde una copia de respaldo de su carpeta filesidiscipulo y exporte su base de datos antes de hacer cambios.
+2. Extraiga este ZIP y copie su contenido encima de la carpeta actual del proyecto, permitiendo reemplazar archivos. No borre su propia base de datos ni ejecute database.sql si ya tiene datos reales.
+3. Abra VS Code en la carpeta que contiene server.js y package.json.
+4. En la terminal, ejecute npm install (si no instaló las dependencias) y después npm start.
+5. Abra http://localhost:3000/index.html, ingrese como Administrador y seleccione Grupos y asignaciones.
+   También puede ingresar directo a http://localhost:3000/admin_grupos.html
+
+PRUEBAS
+A. Registre/cree un usuario Maestro o Maestra y al menos un Estudiante desde Gestión de usuarios.
+B. Pulse Crear grupo (p. ej., Soldaditos, 5-7), seleccione un maestro activo y guarde.
+C. Pulse Ver en el grupo y después Asignar estudiante. Seleccione un estudiante activo.
+D. En Clases de este grupo, pulse Crear clase, ingrese título, fecha y descripción.
+E. Ingrese como maestro: en su listado de grupos solo debe aparecer el grupo que tiene asignado.
+F. Consulte el grupo desde Asistencia. Solo podrán marcarse estudiantes inscritos y activos.
+G. Retire un estudiante desde la administración. La matrícula se desactiva (no se borran datos históricos).
+
+CAMBIOS
+- server.js: permisos de lectura por rol para clases, validación de matrícula en asistencia, rutas de administración para grupos, matrículas, maestros y clases.
+- public/admin_grupos.html, public/admin_grupos.js: interfaz de gestión de grupos y clases, vinculada al administrador.
+- public/dashboard_admin.html: accesos hacia el módulo administrativo.
+
+IMPORTANTE
+- La estructura actual admite un maestro principal por grupo y estudiantes en varios grupos diferentes. Si desea varios maestros para un mismo grupo, será necesario añadir una tabla docente_grupo.
+- No es necesario ejecutar migraciones SQL nuevas para esta entrega si las tablas indicadas y la columna usuarios.estado ya existen.
+- El código pasó validación de sintaxis de Node.js; NO se ha probado contra su base MySQL local.

@@ -1,0 +1,15 @@
+iDISCÍPULO - PANELES Y MÓDULOS - NOVIEMBRE 2026
+
+1. RESPALDO: antes de reemplazar, copia toda la carpeta actual filesidiscipulo a otro lugar y exporta idiscipulo_db desde MySQL Workbench.
+2. COPIAR: copia el contenido del ZIP encima de filesidiscipulo; NO borres ni sustituyas tu archivo .env. NO copies node_modules ni ejecutes database.sql.
+3. REVISA MIGRACION_MODULOS_2026.sql: crea padre_estudiante, tareas y entrega_tareas solo si no existen. Ejecuta en Workbench SOLO si faltan esas tablas; antes confirma SHOW TABLES; y que tus tablas reales usan las columnas descritas. NO vuelvas a ejecutar MIGRACION_USUARIOS.sql.
+4. En terminal VS Code, Ctrl+C al servidor anterior, después npm install (si es necesario) y npm start.
+5. Abre http://localhost:3000/index.html e inicia sesión.
+6. Panel maestro: clases.html, tareas.html, asistencia.html; panel estudiante: clases.html y tareas.html; panel padre: familias.html; admin: dashboard_admin.html, admin_grupos.html, familias.html.
+7. El docente debe estar asignado a un grupo y los estudiantes activos inscritos desde admin_grupos.html para ver las clases y la asistencia.
+8. El padre debe estar registrado con tipo Padre y luego vinculado con estudiantes desde familias.html (administrador).
+9. No publiques en internet sin fortalecer autenticación, privacidad de datos de menores, roles y pruebas funcionales.
+10. PRUEBAS: archivos .js revisados con node --check, pero sin acceso a tu MySQL local la instalación y datos reales no se han podido probar.
+
+IMPORTANTE: esta versión presupone las columnas del esquema existente en el ZIP: grupos.docente_asig_id, estudiante_grupo.usuario_id / grupo_id / id_estudiante_grupo, asistencias.clase_id / usuario_id, padre_estudiante.id_padre / id_estudiante, tareas.id_grupo, entrega_tareas.id_usuario.
+Si una tabla de tu base MySQL usa nombres diferentes, ajusta esos campos antes de probar el módulo correspondiente.

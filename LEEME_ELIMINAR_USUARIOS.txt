@@ -1,0 +1,25 @@
+iDiscípulo – Botón ELIMINAR USUARIO (actualización puntual)
+
+Archivos incluidos:
+  server.js
+  public/admin_usuarios.js
+
+INSTALACIÓN
+1. Detén el servidor en VS Code con Ctrl+C.
+2. Haz respaldo de C:\Users\diana\Music\filesidiscipulo\server.js y public\admin_usuarios.js.
+3. Descomprime este ZIP. Copia los DOS archivos a sus ubicaciones correspondientes en filesidiscipulo, reemplazando los anteriores.
+4. NO reemplaces ni compartas .env, NO ejecutes database.sql ni ninguna migración.
+5. Reinicia: npm start
+6. Entra como Administrador a http://localhost:3000/admin_usuarios.html y actualiza con Ctrl+F5.
+
+COMPORTAMIENTO
+- Añade botón rojo de papelera a cada fila de usuario gestionable.
+- Pide dos confirmaciones antes del borrado definitivo.
+- Solo un Administrador puede llamar a DELETE /api/admin/usuarios/:id.
+- Las cuentas de Administrador no se pueden eliminar mediante esta ruta.
+- Si MySQL encuentra relaciones por claves foráneas, responde con un mensaje claro para usar Desactivar.
+- Si la cuenta no tiene referencias, se borra de la tabla usuarios.
+
+ADVERTENCIA
+La eliminación permanente no se puede deshacer; primero haz respaldo de idiscipulo_db desde MySQL Workbench.
+Esta actualización estática NO ha sido probada contra tu MySQL local.

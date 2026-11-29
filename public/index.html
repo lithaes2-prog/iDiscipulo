@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iDiscípulo - Acceso</title><link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="login-body">
+<div class="mobile-container">
+  <section id="login-section">
+    <div class="logo-circle"><img src="logo.png" alt="Logo iDiscípulo"></div>
+    <div class="welcome-msg"><h2>Fe e innovación,</h2><h2>en un solo lugar</h2><span class="app-tag">APP BÍBLICA</span></div>
+    <div class="login-form">
+      <div class="input-pill"><span class="material-icons">person</span><input id="login-email" type="email" placeholder="Email:" autocomplete="username"></div>
+      <div class="input-pill"><span class="material-icons">lock</span><input id="login-pass" type="password" placeholder="Contraseña:" autocomplete="current-password"></div>
+    </div>
+    <div class="white-panel-login">
+      <a href="#" class="forgot-link" onclick="toggleAuth('forgot');return false">¿Olvidó su contraseña?</a>
+      <button class="btn-solid-blue" onclick="validarLogin()">Ingresa</button>
+      <button class="btn-outline-blue" onclick="toggleAuth('register')">Crea tu cuenta</button>
+    </div>
+  </section>
+
+  <section id="register-section" class="hidden">
+    <div class="reg-header"><span class="material-icons close-icon" onclick="toggleAuth('login')">close</span>
+      <h1>¡Vamos!<br>Crea tu<br>cuenta</h1><div class="logo-mini-circle"><img src="logo.png" alt="Logo iDiscípulo"></div></div>
+    <div class="reg-form">
+      <div class="input-pill-gold"><span class="material-icons">person</span><input id="reg-nombre" placeholder="Nombre y apellido:" autocomplete="name"></div>
+      <div class="input-pill-gold"><span class="material-icons">email</span><input id="reg-email" type="email" placeholder="Email:" autocomplete="email"></div>
+      <div class="input-pill-gold"><span class="material-icons">lock</span><input id="reg-pass" type="password" placeholder="Contraseña (mínimo 8 caracteres):" autocomplete="new-password"></div>
+      <div class="input-pill-gold"><span class="material-icons">lock_reset</span><input id="reg-pass2" type="password" placeholder="Repite la contraseña:" autocomplete="new-password"></div>
+      <label class="role-label" for="reg-tipo">¿Cómo participarás en iDiscípulo?</label>
+      <div class="input-pill-gold role-select-wrap"><span class="material-icons">badge</span>
+        <select id="reg-tipo" required><option value="">Selecciona tu rol</option><option value="Maestro">Maestro</option><option value="Maestra">Maestra</option><option value="Estudiante">Estudiante</option><option value="Padre">Padre de familia</option></select>
+      </div>
+      <p class="role-note">El rol Administrador es asignado únicamente por el responsable del sistema.</p>
+      <button class="btn-solid-blue" onclick="registrarUsuario()">Crear cuenta</button>
+      <p class="footer-text">¿Tienes cuenta? <span onclick="toggleAuth('login')">Ingresa AQUÍ</span></p>
+    </div>
+  </section>
+
+  <section id="forgot-section" class="hidden">
+    <div class="reg-header"><span class="material-icons close-icon" onclick="toggleAuth('login')">close</span>
+      <h1>¿Olvidaste<br>tu contraseña?</h1><div class="logo-mini-circle"><img src="logo.png" alt="Logo iDiscípulo"></div></div>
+    <div class="reg-form"><p style="font-size:14px;color:#666">La recuperación por correo estará disponible cuando configuremos el servicio de envío de mensajes.</p>
+      <button class="btn-solid-blue" onclick="mostrarMensaje('Comunícate con el administrador para recuperar tu acceso.')">Entendido</button>
+      <p class="footer-text">¿Recordaste tu contraseña? <span onclick="toggleAuth('login')">Ingresa AQUÍ</span></p>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body></html>

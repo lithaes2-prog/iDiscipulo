@@ -1,0 +1,34 @@
+iDISCIPULO - ACTUALIZACION DE ROLES Y DASHBOARDS
+
+CONTENIDO
+- server.js: registro con rol, login, cookie de sesión y permisos básicos en API.
+- public/index.html: formulario con selector de rol.
+- public/app.js: autenticación y redirección por rol.
+- public/dashboard_admin.html: panel administrador.
+- public/dashboard_maestro.html: panel maestro/maestra.
+- public/dashboard_estudiante.html: panel estudiante.
+- public/dashboard_padre.html: panel padre de familia.
+- public/dashboard.js: contenido de los paneles.
+- public/dashboard.html: redireccionador según el rol de la sesión.
+- MIGRACION_ROLES.sql: actualización no destructiva de la base de datos.
+
+INSTALACION
+1. Haz una copia de seguridad de tu carpeta actual y de la base de datos.
+2. Detén el servidor en VS Code con Ctrl+C.
+3. Reemplaza los archivos por los de esta actualización. Conserva tu carpeta node_modules actual.
+4. Abre MySQL Workbench/phpMyAdmin, selecciona idiscipulo_db y ejecuta MIGRACION_ROLES.sql.
+5. En server.js configura DB_HOST, DB_USER, DB_PASS y DB_NAME si tus datos de MySQL no son localhost/root/sin contraseña.
+6. En PowerShell, desde la carpeta del proyecto, ejecuta: npm start
+7. Abre http://localhost:3000/index.html
+
+ROLES
+El registro público permite Maestro, Maestra, Estudiante y Padre. Administrador no aparece por seguridad.
+Para asignar administrador a una cuenta ya registrada, cambia el correo de ejemplo en el UPDATE comentado al final de MIGRACION_ROLES.sql, quita los -- y ejecuta esa instrucción en MySQL.
+
+IMPORTANTE
+- No ejecutes database.sql sobre una base de datos que ya contiene información: ese archivo es para crear una base nueva y tiene datos de ejemplo.
+- MIGRACION_ROLES.sql modifica el ENUM de tipo y crea la relación padre_estudiante si no existe; no borra usuarios.
+- Si tu tabla padre_estudiante ya existe con columnas diferentes, revisa esa relación antes de usar el acceso de Padre. El resto de roles no depende de esa tabla.
+- La recuperación de contraseña por correo todavía no está conectada a un proveedor de correo.
+- Los módulos que aún no están desarrollados aparecen como accesos de interfaz, pero no se deben considerar funcionalidades terminadas.
+- Para despliegue público cambia SESSION_SECRET por una clave larga, usa HTTPS y configura las credenciales de base de datos mediante variables de entorno.

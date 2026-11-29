@@ -1,0 +1,24 @@
+iDiscípulo - Corrección del inicio de sesión (archivos para reemplazar)
+
+1) Haz una copia de seguridad de C:\Users\diana\Music\filesidiscipulo.
+2) Descomprime este ZIP. COPIA SOLO server.js a la raíz de filesidiscipulo y acepta reemplazar.
+   NO reemplaces tu .env actual por .env.example.
+3) En la MISMA carpeta de server.js debe existir .env (no .env.txt).
+   Si no existe, copia .env.example y renombra la copia a .env.
+   Edita .env con la contraseña REAL de MySQL Workbench (no la contraseña de iDiscípulo).
+   DB_PASSWORD=tu_clave_real
+   Si usas DB_PASS en vez de DB_PASSWORD, también funciona; deja una sola variable.
+   Asegúrate de no dejar el texto de ejemplo ni contraseñas entre comillas innecesarias.
+4) En terminal (en la carpeta filesidiscipulo), usa Ctrl+C si hay un servidor anterior, y luego:
+   npm install
+   npm start
+5) Debe aparecer: Conexión con MySQL comprobada correctamente.
+   Luego: iDiscípulo en http://localhost:3000
+6) Abre http://localhost:3000/index.html e inicia sesión con el correo y clave de tu cuenta de iDiscípulo.
+
+Si falla, el servidor informa el tipo de error sin mostrar tu contraseña.
+Si MySQL se conecta correctamente pero el inicio de sesión falla, será necesario revisar
+la contraseña guardada (bcrypt) y la estructura de la tabla, sin borrar registros.
+
+IMPORTANTE: No ejecutes database.sql ni MIGRACION_USUARIOS.sql para esta corrección.
+El ZIP no contiene tu contraseña, no cambia los usuarios y no modifica MySQL.

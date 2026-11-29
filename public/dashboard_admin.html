@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D3B66">
+  <title>iDiscípulo | Administración</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="dashboard-body admin-dashboard-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="dashboard_admin.html">
+        <img src="logo.png" alt="Logo iDiscípulo">
+        <span><strong>iDiscípulo</strong><small>Formación espiritual digital</small></span>
+      </a>
+      <div class="admin-side-label">MENÚ PRINCIPAL</div>
+      <nav class="admin-menu" aria-label="Navegación administrativa">
+        <a class="active" href="dashboard_admin.html"><span class="material-icons">dashboard</span>Resumen general</a>
+        <a href="admin_usuarios.html"><span class="material-icons">manage_accounts</span>Gestión de usuarios</a>
+        <a href="admin_grupos.html"><span class="material-icons">groups</span>Grupos y asignaciones</a>
+        <a href="asistencia.html"><span class="material-icons">fact_check</span>Asistencia</a><a href="clases.html"><span class="material-icons">menu_book</span>Clases bíblicas</a><a href="tareas.html"><span class="material-icons">assignment</span>Tareas</a><a href="familias.html"><span class="material-icons">family_restroom</span>Familias</a>
+        <a href="#proximas"><span class="material-icons">event</span>Agenda</a>
+        <a href="#notificaciones"><span class="material-icons">notifications</span>Notificaciones</a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-mini"><span class="material-icons">admin_panel_settings</span><span><b id="nombre-admin-lateral">Administrador</b><small>Cuenta administrativa</small></span></div>
+        <button class="admin-logout" onclick="cerrarSesion()"><span class="material-icons">logout</span>Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="admin-main-column">
+      <header class="admin-topbar">
+        <div><span class="admin-eyebrow">IGLESIA · ESCUELA DOMINICAL</span><h1>Panel de administración</h1></div>
+        <div class="admin-top-actions"><span class="admin-date" id="fecha-actual"></span><span class="admin-role-pill"><span class="material-icons">verified_user</span>Administrador</span></div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-welcome">
+          <div><span class="admin-welcome-tag">PANEL INSTITUCIONAL</span><h2 id="saludo-admin">¡Bienvenido!</h2><p>Desde aquí puedes supervisar y acompañar la formación de la comunidad.</p></div>
+          <div class="admin-welcome-symbol"><span class="material-icons">menu_book</span></div>
+        </section>
+
+        <section class="admin-section-heading"><div><h2>Resumen general</h2><p>Indicadores registrados en iDiscípulo</p></div><button class="admin-refresh" id="btn-actualizar"><span class="material-icons">refresh</span>Actualizar</button></section>
+        <section class="admin-stats-grid" aria-label="Estadísticas">
+          <article class="admin-stat-card"><div class="admin-stat-icon blue"><span class="material-icons">people</span></div><div><span>Usuarios registrados</span><strong id="stat-usuarios">—</strong><small>Todos los perfiles</small></div></article>
+          <article class="admin-stat-card"><div class="admin-stat-icon green"><span class="material-icons">school</span></div><div><span>Maestros</span><strong id="stat-maestros">—</strong><small>Maestros y maestras</small></div></article>
+          <article class="admin-stat-card"><div class="admin-stat-icon gold"><span class="material-icons">child_care</span></div><div><span>Estudiantes</span><strong id="stat-estudiantes">—</strong><small>Niños y adolescentes</small></div></article>
+          <article class="admin-stat-card"><div class="admin-stat-icon purple"><span class="material-icons">family_restroom</span></div><div><span>Padres de familia</span><strong id="stat-padres">—</strong><small>Familias registradas</small></div></article>
+          <article class="admin-stat-card"><div class="admin-stat-icon teal"><span class="material-icons">groups</span></div><div><span>Grupos activos</span><strong id="stat-grupos">—</strong><small>Grupos habilitados</small></div></article>
+          <article class="admin-stat-card"><div class="admin-stat-icon coral"><span class="material-icons">menu_book</span></div><div><span>Clases registradas</span><strong id="stat-clases">—</strong><small>Clases habilitadas</small></div></article>
+        </section>
+
+        <section class="admin-two-columns">
+          <div class="admin-panel" id="accesos"><div class="admin-panel-heading"><div><h2>Accesos rápidos</h2><p>Funciones frecuentes de administración</p></div><span class="material-icons">apps</span></div>
+            <div class="admin-shortcuts">
+              <a href="admin_usuarios.html"><span class="material-icons">person_add</span><b>Gestionar usuarios</b><small>Crear, consultar, editar y activar cuentas</small></a>
+              <a href="admin_grupos.html"><span class="material-icons">groups</span><b>Grupos y asignaciones</b><small>Organizar grupos de formación</small></a>
+              <a href="asistencia.html"><span class="material-icons">fact_check</span><b>Ver asistencia</b><small>Consultar registros de asistencia</small></a>
+              <a href="clases.html"><span class="material-icons">calendar_month</span><b>Próximas clases</b><small>Revisar la agenda académica</small></a>
+            </div>
+          </div>
+          <div class="admin-panel" id="notificaciones"><div class="admin-panel-heading"><div><h2>Notificaciones</h2><p>Avisos generados con la información actual</p></div><span class="material-icons">notifications_active</span></div><div id="lista-notificaciones" class="admin-notifications"><p class="admin-muted">Cargando avisos...</p></div></div>
+        </section>
+
+        <section class="admin-panel admin-upcoming" id="proximas"><div class="admin-panel-heading"><div><h2>Próximas clases</h2><p>Actividades futuras registradas</p></div><a href="clases.html">Ver clases</a></div><div id="lista-proximas" class="admin-upcoming-list"><p class="admin-muted">Cargando agenda...</p></div></section>
+        <p class="admin-footnote" id="estado-carga" role="status">Consultando información de la base de datos...</p>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script src="dashboard_admin.js"></script>
+</body>
+</html>
